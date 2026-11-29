@@ -30,8 +30,7 @@
   .badge { font-size: 13px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
   .badge.y { background: #16a34a; } .badge.n { background: #4b5563; }
   .mini { font-size: 12px; padding: 6px 8px; background: #333; font-weight: 400; }
-  #reader { width: 100%; border-radius: 12px; overflow: hidden; background: #000; min-height: 200px; max-height: 40vh; margin-top: 12px; }
-  #reader video { width: 100% !important; max-height: 40vh; object-fit: cover; }
+  #reader { width: 100%; border-radius: 12px; overflow: hidden; background: #000; min-height: 200px; margin-top: 12px; }
   #result { border-radius: 14px; padding: 14px; text-align: center; min-height: 110px; background: #222; }
   #result .big { font-size: 28px; font-weight: 800; }
   #result .name { font-size: 26px; margin-top: 6px; }
@@ -146,7 +145,7 @@
 
   function startCamera() {
     const scanner = new Html5Qrcode('reader');
-    scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 230, height: 230 } }, onScan)
+    scanner.start({ facingMode: 'environment' }, { fps: 10, qrbox: { width: 230, height: 230 }, aspectRatio: 1.333 }, onScan)
       .catch(function () {
         show('gray', '카메라 사용 불가', '', '설정 > Safari > 카메라 > 허용 확인 후 새로고침하거나, 아래 "사진 찍어 스캔"을 사용하세요.');
       });
