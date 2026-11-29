@@ -150,6 +150,10 @@
         ['aId', 'aName', 'aPw', 'aPw2'].forEach(function (k) { $(k).value = ''; });
         return true;
       }
+      if (r.status === 'not_open') {
+        msg(box, 'warn', 'Applications are not open yet.' + (r.opens ? ' Applications open on ' + r.opens + ' (KST).' : ''));
+        return true;
+      }
       if (r.status === 'already') {
         msg(box, 'warn', 'An application has already been submitted with this student ID (' + r.applied + '). Use the "Check / Cancel" tab to confirm.');
         return true;
